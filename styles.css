@@ -1,0 +1,306 @@
+:root {
+    --primary-color: #00f7ff;
+    --secondary-color: #ff00aa;
+    --accent-color: #aa00ff;
+    --bg-color: #0a0a1a;
+    --text-color: rgba(255, 255, 255, 0.9);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Orbitron', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+#bgCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.light-effects {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.light-effects div {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.3;
+    animation: colorShift 15s infinite alternate;
+}
+
+.light-1 {
+    width: 300px;
+    height: 300px;
+    background: var(--primary-color);
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.light-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-color);
+    bottom: 15%;
+    right: 10%;
+    animation-delay: 3s;
+}
+
+.light-3 {
+    width: 250px;
+    height: 250px;
+    background: var(--secondary-color);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: 6s;
+}
+
+.clock-wrapper {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.clock-container {
+    background: rgba(10, 10, 26, 0.5);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 2rem 3rem;
+    box-shadow: 0 0 50px rgba(0, 247, 255, 0.2),
+                inset 0 0 20px rgba(0, 247, 255, 0.1);
+    border: 1px solid rgba(0, 247, 255, 0.15);
+    animation: pulse 8s infinite alternate, float 6s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+.clock-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        to bottom right,
+        transparent 0%,
+        rgba(0, 247, 255, 0.05) 50%,
+        transparent 100%
+    );
+    animation: shine 8s infinite;
+    transform: rotate(30deg);
+    pointer-events: none;
+}
+
+.time-display {
+    font-size: 5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.time-display span {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 15px rgba(0, 247, 255, 0.4);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.time-display span::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.hours:hover, .minutes:hover, .seconds:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+.hours:hover::after, .minutes:hover::after, .seconds:hover::after {
+    transform: scaleX(1);
+}
+
+.separator {
+    animation: blink 1s infinite, glow 2s infinite alternate;
+    margin: 0 0.2rem;
+}
+
+.date-display {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.timezone-display {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    text-align: center;
+    color: var(--secondary-color);
+    opacity: 0.8;
+    text-shadow: 0 0 5px rgba(255, 0, 170, 0.3);
+}
+
+.corner-effects {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.corner {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: 2px solid transparent;
+    animation: cornerGlow 4s infinite alternate;
+}
+
+.corner-tl {
+    top: 20px;
+    left: 20px;
+    border-top: 2px solid var(--primary-color);
+    border-left: 2px solid var(--primary-color);
+    animation-delay: 0s;
+}
+
+.corner-tr {
+    top: 20px;
+    right: 20px;
+    border-top: 2px solid var(--accent-color);
+    border-right: 2px solid var(--accent-color);
+    animation-delay: 1s;
+}
+
+.corner-bl {
+    bottom: 20px;
+    left: 20px;
+    border-bottom: 2px solid var(--secondary-color);
+    border-left: 2px solid var(--secondary-color);
+    animation-delay: 2s;
+}
+
+.corner-br {
+    bottom: 20px;
+    right: 20px;
+    border-bottom: 2px solid var(--primary-color);
+    border-right: 2px solid var(--primary-color);
+    animation-delay: 3s;
+}
+
+/* Animations */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 30px rgba(0, 247, 255, 0.2); }
+    50% { box-shadow: 0 0 70px rgba(170, 0, 255, 0.4); }
+    100% { box-shadow: 0 0 30px rgba(255, 0, 170, 0.3); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes colorShift {
+    0% { filter: blur(60px) hue-rotate(0deg); }
+    100% { filter: blur(60px) hue-rotate(360deg); }
+}
+
+@keyframes glow {
+    0% { text-shadow: 0 0 5px rgba(0, 247, 255, 0.5); }
+    100% { text-shadow: 0 0 15px rgba(0, 247, 255, 0.8), 
+                        0 0 25px rgba(170, 0, 255, 0.5); }
+}
+
+@keyframes shine {
+    0% { transform: rotate(30deg) translate(-30%, -30%); }
+    100% { transform: rotate(30deg) translate(30%, 30%); }
+}
+
+@keyframes cornerGlow {
+    0% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+.tick {
+    animation: tick 0.3s ease-out;
+}
+
+@keyframes tick {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .time-display {
+        font-size: 3rem;
+    }
+    .clock-container {
+        padding: 1.5rem;
+    }
+    .corner {
+        width: 50px;
+        height: 50px;
+    }
+}
